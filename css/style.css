@@ -89,9 +89,11 @@ main {
     border-radius: 16px;
     font-size: 16px;
     font-weight: 700;
+    color: #000;
     cursor: pointer;
     background-color: #eed2d2;
     transition: all 0.5s;
+    -webkit-text-fill-color: #000;
 }
 
 .ticTacToe {
