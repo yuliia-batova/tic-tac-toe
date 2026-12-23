@@ -1,14 +1,207 @@
+html {
+    box-sizing: border-box;
+}
+
 *,
 *::before,
 *::after {
-  box-sizing: border-box;
+    box-sizing: inherit;
+}
+
+html,
+body {
+    height: 100%;
+    position: relative;
+    overflow-x: hidden;
+    background-color: #eed2d2;
+}
+
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+}
+
+.content {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.footer {
+    flex: 0 0 auto;
+}
+
+a {
+    display: inline-block;
+    text-decoration: none;
+    color: #000;
 }
 
 body {
-  margin: 0;
-  font-family: system-ui, sans-serif;
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #000;
 }
 
 button {
-  font: inherit;
+    font: inherit;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+.header_inner {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header_logo {
+    display: flex;
+}
+
+.header_logo-img {
+    width: 48px;
+    height: 48px;
+}
+
+.header_logo-title,
+.footer_inner > p {
+    margin: 0;
+}
+
+.btn_new-game {
+    padding: 0 16px;
+    border: 2px solid #000;
+    border-radius: 16px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    background-color: #eed2d2;
+    transition: all 0.5s;
+}
+
+.ticTacToe {
+    width: 100%;
+}
+
+.ticTacToe_inner {
+    padding: 40px;
+}
+
+.ticTacToe_board {
+    width: min(300px, 100%);
+    aspect-ratio: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    margin: auto;
+    border: 2px solid #000;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.ticTacToe_board > div {
+    width: auto;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #a52a2a;
+    cursor: pointer;
+    font-size: clamp(40px, 16vw, 64px);
+    line-height: 1;
+}
+
+.ticTacToe_board > div:nth-child(2n) {
+    background-color: #eed2d2;
+}
+
+.btn_new-game:hover,
+.ticTacToe_board > div:empty:hover {
+    filter: brightness(1.15);
+    box-shadow: inset 0 0 18px rgba(74, 6, 6, 0.35);
+}
+
+.ticTacToe_board > div.winning {
+    position: relative;
+}
+
+.ticTacToe_board > div.winning::after {
+    content: '';
+    position: absolute;
+    width: 70%;
+    height: 5px;
+    border-radius: 999px;
+    background: #000;
+    transform: rotate(-20deg);
+}
+
+.footer_inner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+}
+
+@media (max-width: 480px) {
+    .ticTacToe_inner {
+        padding: 24px 0;
+    }
+
+    .header_inner {
+        gap: 12px;
+    }
+
+    .header_logo {
+        align-items: center;
+    }
+
+    .header_logo-img {
+        width: 40px;
+        height: 40px;
+        flex-shrink: 0;
+    }
+
+    .header_logo-title {
+        font-size: clamp(18px, 5vw, 22px);
+    }
+
+    .btn_new-game {
+        padding: 4px 10px;
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+    .footer_inner {
+        flex-wrap: wrap;
+    }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+    .ticTacToe_inner {
+        padding: 8px 0;
+    }
+
+    .ticTacToe_board {
+        width: min(260px, 55vh, 100%);
+    }
+
+    .ticTacToe_board > div {
+        font-size: clamp(32px, 10vh, 48px);
+    }
 }
