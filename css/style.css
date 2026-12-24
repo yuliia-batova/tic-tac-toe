@@ -48,6 +48,10 @@ body {
 
 button {
     font: inherit;
+    appearance: none;
+    -webkit-appearance: none;
+    color: inherit;
+    -webkit-text-fill-color: inherit;
 }
 
 .container {
@@ -93,7 +97,6 @@ main {
     cursor: pointer;
     background-color: #eed2d2;
     transition: all 0.5s;
-    -webkit-text-fill-color: #000;
 }
 
 .ticTacToe {
